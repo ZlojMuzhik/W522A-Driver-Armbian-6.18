@@ -154,8 +154,8 @@ docs/README-legacy-en.md   original v2.4 description (EN)
 LICENSE                    GPL‑2.0
 ```
 
-`toolchain/` is not stored in git (it is in `.gitignore`); it exists only in the offline
-archive in Releases.
+`toolchain/` is not stored in git (it is in `.gitignore`); it is attached to the release
+both inside the offline archive and as a separate tarball.
 
 ## Credits
 

@@ -57,7 +57,8 @@ incompatibilities surfaced (timers, hrtimer, a function-name collision).
   - otherwise looks for a local archive at `toolchain/<name>.tar.xz` (offline);
   - otherwise downloads the official aarch64 toolchain from ophub with a pinned SHA‑256;
   - unpacks it to `/usr/local/toolchain` and creates the wrapper `/usr/local/bin/gcc-15`.
-- `toolchain/` is excluded from git and exists only in the release's offline archive.
+- `toolchain/` is excluded from git and is attached to the release both inside the
+  offline archive and as a separate tarball.
 - `make clean` (kbuild) removes the tracked DTB from the working tree; that is normal
   kbuild behaviour. The DTB can be restored afterwards with `git checkout -- <file>`.
 
