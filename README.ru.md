@@ -71,6 +71,20 @@
 - есть офлайн‑режим: если рядом лежит `toolchain/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz`,
   скрипт использует его **без сети**.
 
+Сам архив тулчейна **не хранится в git**: он весит 153 МБ, а GitHub не принимает в
+обычный git файлы больше 100 МБ. Он доступен внутри полного офлайн‑архива релиза и
+отдельным asset в том же релизе. Если используешь `git clone`, скачай его в `toolchain/`
+заранее, до отключения от сети:
+
+```bash
+mkdir -p toolchain
+curl -fLo toolchain/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz \
+  https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18/releases/latest/download/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz
+sudo ./install.sh build
+```
+
+Его SHA‑256: `995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953`.
+
 ## Установка
 
 ### Вариант 1: из исходников (нужен интернет только при отсутствии тулчейна)

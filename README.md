@@ -73,6 +73,20 @@ Details are in [docs/PORT-6.18.66.md](docs/PORT-6.18.66.md).
 - offline mode: if `toolchain/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz`
   is present, the script uses it **without network access**.
 
+The toolchain tarball is **not stored in git**: it is 153 MB, and GitHub rejects regular
+git files larger than 100 MB. It is available inside the full offline release archive and
+as a separate release asset. For a git clone, download it into `toolchain/` before going
+offline:
+
+```bash
+mkdir -p toolchain
+curl -fLo toolchain/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz \
+  https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18/releases/latest/download/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz
+sudo ./install.sh build
+```
+
+Its SHA‑256 is `995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953`.
+
 ## Installation
 
 ### Option 1: from source (network is only needed if the toolchain is absent)
