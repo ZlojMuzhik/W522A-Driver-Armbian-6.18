@@ -122,27 +122,6 @@ If they are missing, use the generic tables in `driver/firmware/` or the files i
 CONFIG‑LESS mode on built-in values. For manual configuration, copy
 `aml_wifi_drv_cfg_*.conf` from `driver/vmac/` to `/etc/aml-wifi/` and reboot the box.
 
-## Security and transparency
-
-I cannot give a formal "100% virus-free" guarantee — nobody can. But there is no opaque
-installer or prebuilt `.ko` from an unknown author here:
-
-- the driver is built on the box from open sources (GPL‑2.0, see [LICENSE](LICENSE));
-- git contains **no prebuilt `.ko`** for 6.18.66 — `vlsicomm.ko` and `aml_sdio.ko` are
-  built locally from source;
-- the upstream tree retains original binary components from upstream: the Bluetooth
-  firmware `driver/bt/firmware/aml_w155s2_bt_uart.bin`, prebuilt bluealsa executables
-  (`bluealsa`, `bluealsa-aplay`, `bluealsa-cli`), two bluealsa ALSA plugins and a man page
-  in `driver/bt/prebuilt/`, and the board DTB
-  `driver/meson-sm1-x96-max-plus-w100-v2.1.dtb`. These are not our builds;
-- the toolchain is not a proprietary black box: it is the official Arm GNU Toolchain from
-  the ophub release; `install.sh` pins its SHA‑256
-  (`995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953`);
-- the offline archive contains the same toolchain and sources; its SHA‑256 is given above;
-- sources and `install.sh` can be read, compared with `git diff`, and built independently.
-
-See [SECURITY.md](SECURITY.md) for the full binary inventory and trust boundaries.
-
 ## Repository layout
 
 ```
