@@ -1,9 +1,9 @@
-# W522A / W155S1 Wi‑Fi driver для X96 Max Plus W100 на Linux 6.18.66
+# W522A / W155S1 Wi‑Fi driver для X96 Max Plus 100W на Linux 6.18.66
 
 Открытый порт SDIO‑драйвера Amlogic **aml-w1** для комбо‑чипа **Amlogic W155S1 / W522A**
 (Fn‑Link K255B‑SR, 1T1R 802.11ac + Bluetooth) на mainline‑ядро Armbian от ophub.
 
-Проверенная конфигурация: **X96 Max Plus W100 (S905X3 / SM1), Armbian 26.11.0 noble,
+Проверенная конфигурация: **X96 Max Plus 100W (S905X3 / SM1), Armbian 26.11.0 noble,
 ядро 6.18.66-ophub, aarch64, GCC 15.3.1**.
 
 > Это самостоятельная сборка поверх
@@ -16,7 +16,7 @@
 
 | | |
 |---|---|
-| Плата | X96 Max Plus W100 / 100W; Amlogic S905X3 / SM1, 4 ГБ RAM |
+| Плата | X96 Max Plus 100W; Amlogic S905X3 / SM1, 4 ГБ RAM, 32 ГБ eMMC |
 | Wi‑Fi | Amlogic W155S1 / W522A (Fn‑Link K255B‑SR), SDIO |
 | ОС | Armbian 26.11.0 noble (ophub), aarch64 |
 | Ядро | 6.18.66-ophub; нужны заголовки `/lib/modules/$(uname -r)/build` |
@@ -24,6 +24,16 @@
 
 **Не для X96 Max Plus Ultra (S905X4 / SC2, W150S1).** У Ultra другой SoC и другой
 пакет поддержки ядра/драйвера. Не используйте этот DTB/модуль на Ultra и наоборот.
+
+> **Уточнение по названию.** В исходном README (Aexe-Software) плата названа «W100»;
+> заводской маркировки W100 на плате нет, это перестановка от «100W». Проверенный
+> экземпляр — **X96 Max Plus 100W**: QC-наклейка `F0311 9001 QCPASS 4+32+W522A`,
+> плата `Q5X3_141 V4.1 20112`, SoC S905X3, 4 ГБ RAM, Samsung eMMC 32 ГБ,
+> Wi‑Fi модуль Fn‑Link K255B‑SR (Amlogic W522A / W155S1), Ethernet только 10/100 Мбит/с.
+> В Armbian от ophub он запущен с профилем **`X96-Max+_A100`** и DTB
+> `meson-sm1-x96-max-plus-a100.dtb`, поэтому `model` в device tree — `X96 MAX+ A100`.
+> Это не делает Wi‑Fi модуль другим: у типового A100 в базе ophub указан AM7256, а у
+> этого экземпляра — W522A. На 2101W стоит JL2101 и 1 Гбит/с — наш экземпляр это не он.
 
 ## Что проверено
 

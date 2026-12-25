@@ -2,7 +2,8 @@
 
 Проверено на:
 
-- плата X96 Max Plus W100 (Amlogic S905X3 / SM1, 4 ГБ RAM);
+- плата X96 Max Plus 100W (Amlogic S905X3 / SM1, 4 ГБ RAM, 32 ГБ eMMC),
+  профиль Armbian `X96-Max+_A100`, DTB `meson-sm1-x96-max-plus-a100.dtb`;
 - Armbian 26.11.0 noble от ophub, `uname -r` = `6.18.66-ophub`, `aarch64`;
 - GCC 15.3.1 (Arm GNU Toolchain 15.3.Rel2, aarch64‑aarch64‑none‑linux‑gnu);
 - исходный репозиторий: `Aexe-Software/W522A-Driver-Linux`, ветка `main`, коммит
