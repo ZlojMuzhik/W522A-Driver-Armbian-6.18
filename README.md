@@ -1,6 +1,6 @@
 **English** | [Русский](README.ru.md)
 
-# W522A / W155S1 Wi‑Fi driver for X96 Max Plus 100W on Linux 6.18.66
+# W522A / W155S1 Wi‑Fi driver for X96 Max Plus 100W on Armbian (ophub kernel 6.18.66)
 
 Open-source port of the Amlogic **aml-w1** SDIO driver for the **Amlogic W155S1 / W522A**
 combo chip (Fn‑Link K255B‑SR, 1T1R 802.11ac + Bluetooth) to the Armbian mainline kernel
@@ -8,6 +8,10 @@ from ophub.
 
 Tested configuration: **X96 Max Plus 100W (S905X3 / SM1), Armbian 26.11.0 noble,
 kernel 6.18.66-ophub, aarch64, GCC 15.3.1**.
+
+> Armbian is a Linux distribution, and this is a Linux kernel module built against the
+> Armbian/ophub 6.18.66 headers. It is not a distribution-independent build for arbitrary
+> Linux kernels.
 
 > This is an independent build on top of
 > [Aexe-Software/W522A-Driver-Linux](https://github.com/Aexe-Software/W522A-Driver-Linux) v2.4.
@@ -74,7 +78,7 @@ Details are in [docs/PORT-6.18.66.md](docs/PORT-6.18.66.md).
 ### Option 1: from source (network is only needed if the toolchain is absent)
 
 ```bash
-git clone https://github.com/ZlojMuzhik/W522A-Driver-Linux-6.18.git W522A-Driver-Linux
+git clone https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18.git W522A-Driver-Linux
 cd W522A-Driver-Linux
 sudo ./install.sh build
 ```
@@ -87,7 +91,7 @@ and verifies its SHA‑256. Requires `make`, `tar`, `xz`, `sha256sum`, and `curl
 ### Option 2: offline archive from Releases
 
 The release contains **`W522A-Driver-Linux-k6.18.66-offline.tar.gz`** — sources plus the
-toolchain. [Download the archive](https://github.com/ZlojMuzhik/W522A-Driver-Linux-6.18/releases/latest/download/W522A-Driver-Linux-k6.18.66-offline.tar.gz).
+toolchain. [Download the archive](https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18/releases/latest/download/W522A-Driver-Linux-k6.18.66-offline.tar.gz).
 No network access is needed:
 
 ```bash

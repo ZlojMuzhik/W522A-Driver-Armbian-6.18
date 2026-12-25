@@ -1,12 +1,15 @@
 [English](README.md) | **Русский**
 
-# W522A / W155S1 Wi‑Fi driver для X96 Max Plus 100W на Linux 6.18.66
+# W522A / W155S1 Wi‑Fi driver для X96 Max Plus 100W в Armbian (ядро ophub 6.18.66)
 
 Открытый порт SDIO‑драйвера Amlogic **aml-w1** для комбо‑чипа **Amlogic W155S1 / W522A**
 (Fn‑Link K255B‑SR, 1T1R 802.11ac + Bluetooth) на mainline‑ядро Armbian от ophub.
 
 Проверенная конфигурация: **X96 Max Plus 100W (S905X3 / SM1), Armbian 26.11.0 noble,
 ядро 6.18.66-ophub, aarch64, GCC 15.3.1**.
+
+> Armbian — дистрибутив Linux, а драйвер — модуль ядра Linux, собранный под заголовки
+> Armbian/ophub 6.18.66. Это не универсальная сборка для произвольных ядер Linux.
 
 > Это самостоятельная сборка поверх
 > [Aexe-Software/W522A-Driver-Linux](https://github.com/Aexe-Software/W522A-Driver-Linux) v2.4.
@@ -73,7 +76,7 @@
 ### Вариант 1: из исходников (нужен интернет только при отсутствии тулчейна)
 
 ```bash
-git clone https://github.com/ZlojMuzhik/W522A-Driver-Linux-6.18.git W522A-Driver-Linux
+git clone https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18.git W522A-Driver-Linux
 cd W522A-Driver-Linux
 sudo ./install.sh build
 ```
@@ -86,7 +89,7 @@ sudo ./install.sh build
 ### Вариант 2: офлайн‑архив из Releases
 
 В релизе лежит **`W522A-Driver-Linux-k6.18.66-offline.tar.gz`** — исходники вместе с
-тулчейном. [Скачать архив](https://github.com/ZlojMuzhik/W522A-Driver-Linux-6.18/releases/latest/download/W522A-Driver-Linux-k6.18.66-offline.tar.gz). Интернет не нужен:
+тулчейном. [Скачать архив](https://github.com/ZlojMuzhik/W522A-Driver-Armbian-6.18/releases/latest/download/W522A-Driver-Linux-k6.18.66-offline.tar.gz). Интернет не нужен:
 
 ```bash
 tar -xzf W522A-Driver-Linux-k6.18.66-offline.tar.gz -C /root/
