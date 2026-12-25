@@ -1,33 +1,36 @@
-# Безопасность и границы доверия
+**English** | [Русский](SECURITY.ru.md)
 
-Это небольшой открытый kernel‑модуль, собранный из исходников. Гарантия
-«100% без вирусов» невозможна ни для какого кода; здесь описано, что именно
-лежит в репозитории, чтобы это можно было проверить.
+# Security and trust boundaries
 
-## Что в репозитории
+This is a small open-source kernel module built from source. A "100% virus-free"
+guarantee is impossible for any code; this file describes exactly what is in the
+repository so it can be verified.
 
-- исходный код драйвера и `install.sh` (GPL‑2.0, см. `LICENSE`);
-- оригинальные бинарные компоненты исходного репозитория:
-  - `driver/bt/firmware/aml_w155s2_bt_uart.bin` — прошивка Bluetooth Amlogic;
-  - предсобранные исполняемые файлы bluealsa (`bluealsa`, `bluealsa-aplay`,
-    `bluealsa-cli`) и два ALSA‑плагина bluealsa (`.so`) в `driver/bt/prebuilt/`;
-  - `driver/bt/prebuilt/usr/share/man/man7/bluealsa-plugins.7.gz` — man‑страница;
-  - `driver/meson-sm1-x96-max-plus-w100-v2.1.dtb` — DTB устройства;
-- RF‑таблицы `driver/vmac/aml_wifi_rf_*.txt` и `driver/firmware/*.txt` — текстовые
-  данные калибровки;
-- **нет** готовых `vlsicomm.ko`/`aml_sdio.ko` для 6.18.66 — они собираются локально.
+## Repository contents
 
-## Тулчейн
+- driver source code and `install.sh` (GPL‑2.0, see `LICENSE`);
+- original binary components inherited from the upstream repository:
+  - `driver/bt/firmware/aml_w155s2_bt_uart.bin` — Amlogic Bluetooth firmware;
+  - prebuilt bluealsa executables (`bluealsa`, `bluealsa-aplay`, `bluealsa-cli`) and two
+    bluealsa ALSA plugin `.so` files in `driver/bt/prebuilt/`;
+  - `driver/bt/prebuilt/usr/share/man/man7/bluealsa-plugins.7.gz` — man page;
+  - `driver/meson-sm1-x96-max-plus-w100-v2.1.dtb` — board DTB;
+- RF tables `driver/vmac/aml_wifi_rf_*.txt` and `driver/firmware/*.txt` — text
+  calibration data;
+- **no** prebuilt `vlsicomm.ko` / `aml_sdio.ko` for 6.18.66 — they are built locally.
 
-`install.sh` при отсутствии `gcc-15` скачивает официальный Arm GNU Toolchain 15.3
-(aarch64) с релиза `ophub/kernel` и проверяет SHA‑256:
+## Toolchain
+
+If `gcc-15` is missing, `install.sh` downloads the official Arm GNU Toolchain 15.3
+(aarch64) from the `ophub/kernel` release and verifies its SHA‑256:
 
 `995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953`
 
-В офлайн‑архиве релиза лежит тот же тулчейн; установщик проверяет его хэш перед
-распаковкой. Сам архив имеет опубликованный SHA‑256 в описании релиза и README.
+The offline release archive contains the same toolchain; the installer checks its hash
+before extraction. The archive's own SHA‑256 is published in the release description,
+`SHA256SUMS` and the README.
 
-## Как проверить самостоятельно
+## How to verify yourself
 
 ```bash
 sha256sum W522A-Driver-Linux-k6.18.66-offline.tar.gz
@@ -36,11 +39,11 @@ git diff a438995 -- driver install.sh
 bash -n install.sh
 ```
 
-После сборки можно проверить `modinfo`, загрузить модуль и посмотреть `dmesg`.
-Если не нужен Bluetooth‑аудио, бинарные ALSA‑плагины bluealsa можно не использовать;
-они не загружаются установщиком драйвера.
+After the build you can inspect `modinfo`, load the module and review `dmesg`.
+If you do not need Bluetooth audio, the binary bluealsa ALSA plugins can simply be
+unused; the driver installer does not load them.
 
-## Сообщения о проблемах
+## Reporting issues
 
-Открывайте Issue в репозитории с описанием платы, версии ядра и вывода команд.
-Не прикладывайте пароли, токены и приватные ключи.
+Open an Issue in the repository with your board, kernel version and command output.
+Do not attach passwords, tokens, or private keys.
