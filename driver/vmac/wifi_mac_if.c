@@ -1785,8 +1785,13 @@ static enum hrtimer_restart wifi_mac_set_tx_lock_timeout(struct hrtimer *timer)
 void wifi_mac_tx_lock_timer_init(void)
 {
     if (!g_hr_lock_timer_initialized) {
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
+        hrtimer_setup(&hr_lock_timer, wifi_mac_set_tx_lock_timeout,
+                      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+#else
         hrtimer_init(&hr_lock_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
         hr_lock_timer.function = wifi_mac_set_tx_lock_timeout;
+#endif
         g_hr_lock_timer_initialized = 1;
     }
 }

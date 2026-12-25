@@ -1351,8 +1351,13 @@ void aml_sdio_poll_timer_start(void)
     if (READ_ONCE(w522a_poll_interval_us) <= 0)
         return;
     if (!w522a_poll_timer_inited) {
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0))
+        hrtimer_setup(&w522a_poll_timer, w522a_poll_timer_fn,
+                      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+#else
         hrtimer_init(&w522a_poll_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
         w522a_poll_timer.function = w522a_poll_timer_fn;
+#endif
         w522a_poll_timer_inited = 1;
     }
     if (!hrtimer_active(&w522a_poll_timer))

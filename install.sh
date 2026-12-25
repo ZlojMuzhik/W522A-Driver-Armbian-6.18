@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  W522A / W155S1 driver installer  (X96 Max Plus W100, kernel 6.12.81-ophub)
+#  W522A / W155S1 driver installer  (X96 Max Plus W100, kernel 6.12+/6.18-ophub)
 #
 #  Usage:
 #     sudo ./install.sh                 # interactive menu
 #     sudo ./install.sh prebuilt        # install the prebuilt .ko (no compiler)
-#     sudo ./install.sh build           # install gcc-15, compile, install
+#     sudo ./install.sh build           # ensure gcc-15, compile, install
 #     sudo ./install.sh uninstall       # remove driver + autoload
 #
 #  After install the WiFi driver auto-loads on every boot as module "vlsicomm".
@@ -69,26 +69,70 @@ do_prebuilt(){
 
 ensure_gcc15(){
     if command -v gcc-15 >/dev/null 2>&1; then say "gcc-15 present."; return; fi
-    say "Installing gcc-15 (kernel 6.12.81-ophub was built with GCC 15)..."
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update -y || warn "apt-get update had errors (continuing)."
-    apt-get install -y --no-install-recommends gcc-15 build-essential bc || \
-        die "could not install gcc-15. Add a toolchain repo or install it manually, then re-run."
-    command -v gcc-15 >/dev/null 2>&1 || die "gcc-15 still not found after install."
+
+    # Ubuntu Noble / Armbian has no gcc-15 apt package.  The ophub kernels
+    # (6.12.81 and 6.18.66) are built with GCC 15, so use ophub's official
+    # aarch64 Arm GNU Toolchain 15.3 instead of the unavailable apt package.
+    local tc_name="arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu"
+    local tc_root="/usr/local/toolchain"
+    local tc_dir="${tc_root}/${tc_name}"
+    local tc_tar="${tc_root}/${tc_name}.tar.xz"
+    local tc_url="https://github.com/ophub/kernel/releases/download/toolchain/${tc_name}.tar.xz"
+    local tc_sha256="995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953"
+    local tc_bundled="${HERE}/toolchain/${tc_name}.tar.xz"
+    local tc_archive=""
+
+    say "gcc-15 not found; installing ophub's Arm GNU Toolchain 15.3 (aarch64)..."
+    if [ ! -x "$tc_dir/bin/aarch64-none-linux-gnu-gcc" ]; then
+        mkdir -p "$tc_root"
+        if [ -f "$tc_bundled" ]; then
+            say "Using bundled GCC 15 toolchain (offline): $tc_bundled"
+            printf '%s  %s\n' "$tc_sha256" "$tc_bundled" | sha256sum -c - \
+                || die "bundled GCC 15 toolchain has a wrong SHA-256 checksum: $tc_bundled"
+            tc_archive="$tc_bundled"
+        elif printf '%s  %s\n' "$tc_sha256" "$tc_tar" | sha256sum -c - >/dev/null 2>&1; then
+            tc_archive="$tc_tar"
+        else
+            say "GCC 15 toolchain is not bundled; downloading from GitHub..."
+            rm -f "$tc_tar"
+            if command -v curl >/dev/null 2>&1; then
+                curl -fL --retry 3 --connect-timeout 20 -o "$tc_tar" "$tc_url" \
+                    || die "could not download $tc_url"
+            elif command -v wget >/dev/null 2>&1; then
+                wget -O "$tc_tar" "$tc_url" || die "could not download $tc_url"
+            else
+                die "neither curl nor wget is installed; cannot download the GCC 15 toolchain."
+            fi
+            printf '%s  %s\n' "$tc_sha256" "$tc_tar" | sha256sum -c - \
+                || die "downloaded GCC 15 toolchain has a wrong SHA-256 checksum."
+            tc_archive="$tc_tar"
+        fi
+        tar -xJf "$tc_archive" -C "$tc_root" || die "could not extract the GCC 15 toolchain."
+    fi
+    [ -x "$tc_dir/bin/aarch64-none-linux-gnu-gcc" ] || die "GCC 15 toolchain binary is missing after extraction."
+
+    # The build hard-codes CC=gcc-15; expose the toolchain under that name.
+    cat > /usr/local/bin/gcc-15 <<EOF
+#!/bin/sh
+exec "$tc_dir/bin/aarch64-none-linux-gnu-gcc" "\$@"
+EOF
+    chmod 755 /usr/local/bin/gcc-15
+    command -v gcc-15 >/dev/null 2>&1 || die "gcc-15 still not found after installing the toolchain."
+    gcc-15 --version | head -1
 }
 
 do_build(){
-    [ -d "$HERE/source" ] || die "source/ directory missing."
+    [ -d "$HERE/driver" ] || die "driver/ directory missing."
     [ -d "/lib/modules/${KREL}/build" ] || die "kernel headers for ${KREL} missing (install linux-headers-${KREL})."
     ensure_gcc15
     say "Building driver with gcc-15 ..."
-    make -C "$HERE/source" clean >/dev/null 2>&1 || true
-    make -C "$HERE/source" -j"$(nproc)" CC=gcc-15 KBUILD_BUILD_TIMESTAMP='' \
+    make -C "$HERE/driver" clean >/dev/null 2>&1 || true
+    make -C "$HERE/driver" -j"$(nproc)" CC=gcc-15 KBUILD_BUILD_TIMESTAMP='' \
         || die "build failed (see output above)."
-    [ -f "$HERE/source/vlsicomm.ko" ] || die "build produced no vlsicomm.ko."
+    [ -f "$HERE/driver/vlsicomm.ko" ] || die "build produced no vlsicomm.ko."
     say "Build OK. Installing..."
     mkdir -p "$KMODDIR"
-    cp -f "$HERE/source/vlsicomm.ko" "$HERE/source/aml_sdio.ko" "$KMODDIR/"
+    cp -f "$HERE/driver/vlsicomm.ko" "$HERE/driver/aml_sdio.ko" "$KMODDIR/"
     install_configs
     load_now
     say "Done (built from source)."
